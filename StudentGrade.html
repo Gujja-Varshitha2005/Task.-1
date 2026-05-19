@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Student Grade Management System</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right,#1e3c72,#2a5298);
+      min-height:100vh;
+      padding:40px;
+      color:white;
+    }
+
+    .container{
+      max-width:1200px;
+      margin:auto;
+    }
+
+    .title{
+      text-align:center;
+      margin-bottom:35px;
+    }
+
+    .title h1{
+      font-size:42px;
+      margin-bottom:10px;
+    }
+
+    .title p{
+      font-size:18px;
+      color:#ddd;
+    }
+
+    .main-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:30px;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.1);
+      backdrop-filter:blur(10px);
+      border-radius:20px;
+      padding:25px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    h2{
+      margin-bottom:20px;
+    }
+
+    input{
+      width:100%;
+      padding:14px;
+      margin:10px 0;
+      border:none;
+      border-radius:10px;
+      outline:none;
+      font-size:16px;
+    }
+
+    .btn{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:10px;
+      background:linear-gradient(to right,#00c6ff,#0072ff);
+      color:white;
+      font-size:17px;
+      cursor:pointer;
+      transition:0.3s;
+      margin-top:10px;
+    }
+
+    .btn:hover{
+      transform:scale(1.03);
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:20px;
+      background:white;
+      color:#333;
+      border-radius:10px;
+      overflow:hidden;
+    }
+
+    th{
+      background:#0072ff;
+      color:white;
+    }
+
+    th,td{
+      padding:12px;
+      text-align:center;
+    }
+
+    tr:nth-child(even){
+      background:#f2f2f2;
+    }
+
+    .delete-btn{
+      background:red;
+      color:white;
+      border:none;
+      padding:8px 12px;
+      border-radius:6px;
+      cursor:pointer;
+    }
+
+    .stats{
+      display:flex;
+      gap:15px;
+      margin-top:20px;
+    }
+
+    .stat-box{
+      flex:1;
+      background:rgba(255,255,255,0.1);
+      padding:20px;
+      border-radius:15px;
+      text-align:center;
+    }
+
+    .stat-box h3{
+      font-size:28px;
+      margin-top:10px;
+      color:#00c6ff;
+    }
+
+    .grade-box{
+      margin-top:20px;
+      background:white;
+      color:#333;
+      border-radius:15px;
+      padding:20px;
+    }
+
+    .grade-box h3{
+      margin-bottom:10px;
+      color:#0072ff;
+    }
+
+    .topper{
+      font-size:20px;
+      font-weight:bold;
+      color:green;
+    }
+
+    @media(max-width:900px){
+
+      .main-grid{
+        grid-template-columns:1fr;
+      }
+
+      .stats{
+        flex-direction:column;
+      }
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="title">
+
+    <h1>Student Grade Management System</h1>
+
+    <p>
+      Manage Student Scores, Grades and Performance Easily
+    </p>
+
+  </div>
+
+  <div class="main-grid">
+
+    <!-- Student Form -->
+
+    <div class="card">
+
+      <h2>Add Student Details</h2>
+
+      <input type="text"
+      id="studentName"
+      placeholder="Enter Student Name">
+
+      <input type="number"
+      id="studentMarks"
+      placeholder="Enter Student Marks">
+
+      <button class="btn"
+      onclick="addStudent()">
+
+      Add Student
+
+      </button>
+
+      <div class="grade-box">
+
+        <h3>Grade Criteria</h3>
+
+        <p>A Grade : 90 - 100</p>
+        <p>B Grade : 75 - 89</p>
+        <p>C Grade : 50 - 74</p>
+        <p>Fail : Below 50</p>
+
+      </div>
+
+    </div>
+
+    <!-- Student Table -->
+
+    <div class="card">
+
+      <h2>Student Report</h2>
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>Name</th>
+            <th>Marks</th>
+            <th>Grade</th>
+            <th>Action</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody id="studentTable">
+
+        </tbody>
+
+      </table>
+
+      <!-- Statistics -->
+
+      <div class="stats">
+
+        <div class="stat-box">
+
+          <p>Average Marks</p>
+
+          <h3 id="averageMarks">0</h3>
+
+        </div>
+
+        <div class="stat-box">
+
+          <p>Highest Marks</p>
+
+          <h3 id="highestMarks">0</h3>
+
+        </div>
+
+        <div class="stat-box">
+
+          <p>Lowest Marks</p>
+
+          <h3 id="lowestMarks">0</h3>
+
+        </div>
+
+      </div>
+
+      <div class="grade-box">
+
+        <h3>Class Topper</h3>
+
+        <p class="topper" id="topperName">
+
+          No Students Added
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+  class Student{
+
+    constructor(name,marks,grade){
+
+      this.name=name;
+      this.marks=marks;
+      this.grade=grade;
+    }
+  }
+
+  let students=JSON.parse(
+    localStorage.getItem("studentsData")
+  ) || [];
+
+  displayStudents();
+
+  function calculateGrade(marks){
+
+    if(marks>=90) return "A";
+    else if(marks>=75) return "B";
+    else if(marks>=50) return "C";
+    else return "Fail";
+  }
+
+  function addStudent(){
+
+    let name=document.getElementById("studentName").value;
+
+    let marks=parseInt(
+      document.getElementById("studentMarks").value
+    );
+
+    if(name==="" || isNaN(marks)){
+
+      alert("Please enter valid details");
+      return;
+    }
+
+    let grade=calculateGrade(marks);
+
+    let student=new Student(name,marks,grade);
+
+    students.push(student);
+
+    localStorage.setItem(
+      "studentsData",
+      JSON.stringify(students)
+    );
+
+    displayStudents();
+
+    document.getElementById("studentName").value="";
+    document.getElementById("studentMarks").value="";
+
+    alert("Student Added Successfully!");
+  }
+
+  function displayStudents(){
+
+    let table=document.getElementById("studentTable");
+
+    table.innerHTML="";
+
+    if(students.length===0){
+
+      document.getElementById("averageMarks").innerText=0;
+      document.getElementById("highestMarks").innerText=0;
+      document.getElementById("lowestMarks").innerText=0;
+
+      return;
+    }
+
+    let total=0;
+
+    let highest=students[0].marks;
+
+    let lowest=students[0].marks;
+
+    let topper=students[0];
+
+    students.forEach((student,index)=>{
+
+      total+=student.marks;
+
+      if(student.marks>highest){
+
+        highest=student.marks;
+        topper=student;
+      }
+
+      if(student.marks<lowest){
+
+        lowest=student.marks;
+      }
+
+      table.innerHTML+=`
+        <tr>
+
+          <td>${student.name}</td>
+
+          <td>${student.marks}</td>
+
+          <td>${student.grade}</td>
+
+          <td>
+
+            <button class="delete-btn"
+            onclick="deleteStudent(${index})">
+
+            Delete
+
+            </button>
+
+          </td>
+
+        </tr>
+      `;
+    });
+
+    let average=(total/students.length).toFixed(2);
+
+    document.getElementById("averageMarks").innerText=average;
+
+    document.getElementById("highestMarks").innerText=highest;
+
+    document.getElementById("lowestMarks").innerText=lowest;
+
+    document.getElementById("topperName").innerText=
+    topper.name+" ("+topper.marks+" Marks)";
+  }
+
+  function deleteStudent(index){
+
+    let confirmDelete=confirm(
+      "Are you sure to delete this student record?"
+    );
+
+    if(confirmDelete){
+
+      students.splice(index,1);
+
+      localStorage.setItem(
+        "studentsData",
+        JSON.stringify(students)
+      );
+
+      displayStudents();
+
+      alert("Student Record Deleted");
+    }
+  }
+
+</script>
+
+</body>
+</html>
